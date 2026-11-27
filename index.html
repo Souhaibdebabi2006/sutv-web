@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUTV — الموقع الرسمي لتحميل تطبيق البث المباشر</title>
+  <meta name="description" content="حمّل تطبيق SUTV الرسمي للأندرويد لمشاهدة أكثر من 53 مباراة يومياً و896 قناة رياضية وترفيهية بجودة FHD و4K مجاناً بنسخة VIP مفتوحة." />
+
+  <!-- Google Fonts: Changa (Arabic 400-800) + Playfair Display & Plus Jakarta Sans (English 400-800) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090512',
+            deepRoyal: '#11081F',
+            glassCard: '#180D2B',
+            logoBg: '#140A24',
+            royalAccent: '#7C3AED',
+            royalBright: '#9333EA',
+            lavender: '#A78BFA',
+            lilacMuted: '#B8A8D4',
+          },
+          boxShadow: {
+            royalGlow: '0 12px 34px -8px rgba(124, 58, 237, 0.55), 0 0 22px rgba(167, 139, 250, 0.2)',
+            glassElevated: '0 18px 42px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(167, 139, 250, 0.14)',
+            phoneAmbient: '0 32px 80px -16px rgba(124, 58, 237, 0.36), 0 0 0 1px rgba(167, 139, 250, 0.24)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. BASE TYPOGRAPHY & ROYAL PURPLE THEME TOKENS
+       ========================================================================= */
+    :root {
+      --bg-primary: #090512;
+      --bg-secondary: #11081F;
+      --card-surface: #180D2B;
+      --accent-purple: #7C3AED;
+      --highlight-lavender: #A78BFA;
+      --border-subtle: rgba(167, 139, 250, 0.18);
+      --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      background-color: var(--bg-primary);
+      color: #FFFFFF;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #FFFFFF;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Changa', sans-serif;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html[lang="en"] .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    html[lang="ar"] .font-display {
+      font-family: 'Changa', sans-serif;
+    }
+
+    .brand-wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: 0.015em;
+    }
+
+    /* =========================================================================
+       2. FLOATING NAVBAR ENTRANCE & GLASS STYLING
+       ========================================================================= */
+    @keyframes navGlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-entrance {
+      animation: navGlideDown 0.85s var(--ease-cinematic) both;
+    }
+
+    .glass-nav {
+      background: rgba(17, 8, 31, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 139, 250, 0.12);
+    }
+
+    /* =========================================================================
+       3. HERO WORD-BY-WORD BLUR-TO-SHARP REVEAL & STAGGERED ELEMENTS
+       ========================================================================= */
+    @keyframes wordBlurReveal {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(16px);
+      will-change: opacity, filter, transform;
+      animation: wordBlurReveal 0.82s var(--ease-cinematic) forwards;
+      animation-delay: var(--word-delay, 0ms);
+    }
+
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: heroFadeUp 0.9s var(--ease-cinematic) forwards;
+      animation-delay: var(--stagger-delay, 250ms);
+    }
+
+    /* Phone entrance + subtle levitation */
+    @keyframes phoneEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes phoneLevitate {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .phone-entrance-wrap {
+      opacity: 0;
+      animation: phoneEnter 1.1s var(--ease-cinematic) 0.35s forwards;
+    }
+
+    .phone-levitate-wrap {
+      animation: phoneLevitate 6s ease-in-out 1.45s infinite;
+      transform-style: preserve-3d;
+    }
+
+    .phone-tilt-stage {
+      perspective: 1100px;
+    }
+
+    .phone-tilt-body {
+      transition: transform 0.22s ease-out;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       4. GLOWING ROYAL CTA BUTTON WITH LIGHT-SWEEP SHIMMER ON HOVER
+       ========================================================================= */
+    .btn-royal {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #7C3AED 0%, #9333EA 55%, #7C3AED 100%);
+      background-size: 180% 180%;
+      box-shadow: 0 12px 30px -6px rgba(124, 58, 237, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.24s var(--ease-cinematic), box-shadow 0.24s ease, background-position 0.4s ease;
+    }
+
+    .btn-royal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.06) 35%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0.06) 65%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.72s var(--ease-cinematic);
+      pointer-events: none;
+    }
+
+    .btn-royal:hover::before {
+      left: 145%;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 16px 38px -6px rgba(147, 51, 234, 0.72), 0 0 24px rgba(167, 139, 250, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-royal:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* =========================================================================
+       5. SPOTLIGHT GLASS CARDS (MOUSE-TRACKING RADIAL PURPLE GLOW)
+       ========================================================================= */
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 13, 43, 0.86) 0%, rgba(17, 8, 31, 0.94) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(167, 139, 250, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-cinematic), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Radial mouse spotlight surface layer */
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(167, 139, 250, 0.14),
+        rgba(124, 58, 237, 0.06) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Radial mouse spotlight border rim */
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(167, 139, 250, 0.62),
+        transparent 68%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.34);
+      box-shadow: 0 22px 46px -14px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(167, 139, 250, 0.18);
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =========================================================================
+       6. SCROLL-TRIGGERED REVEALS (INTERSECTION OBSERVER)
+       ========================================================================= */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.78s var(--ease-cinematic), transform 0.78s var(--ease-cinematic);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       7. LIVE PULSE, ACCORDION, & UTILITY STYLES
+       ========================================================================= */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .live-dot {
+      animation: pulseSoft 1.6s ease-in-out infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Grid-Based FAQ Accordion Transition */
+    .faq-content-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-cinematic), opacity 0.28s ease;
+      opacity: 0;
+    }
+
+    .faq-item.is-open .faq-content-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-content-inner {
+      overflow: hidden;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+      background-color: rgba(124, 58, 237, 0.28);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    /* Subtle Hero Bottom Radial Spotlight Glow */
+    .hero-radial-floor {
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 94%, rgba(124, 58, 237, 0.28) 0%, rgba(124, 58, 237, 0.08) 45%, transparent 78%),
+        radial-gradient(ellipse 46% 36% at 50% 42%, rgba(167, 139, 250, 0.09) 0%, transparent 70%);
+    }
+
+    /* =========================================================================
+       8. ACCESSIBILITY: REDUCED MOTION SUPPORT
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .hero-word,
+      .hero-stagger,
+      .phone-entrance-wrap,
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-royalAccent selection:text-white">
+
+  <!-- =========================================================================
+       REUSABLE OFFICIAL SUTV SVG LOGO (Chunky Lavender TV Symbol on #140A24)
+       ========================================================================= -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="sutv-logo-mark" viewBox="0 0 64 64">
+        <!-- Deep Dark Purple Rounded Square (#140A24) with subtle lavender border -->
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="#140A24" stroke="#A78BFA" stroke-opacity="0.32" stroke-width="1.8" />
+        <!-- Short thick V-shaped antennae -->
+        <path d="M23.5 14 L32 21.6 L40.5 14" fill="none" stroke="#A78BFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Thick rounded rectangular TV screen bezel -->
+        <rect x="11.5" y="21.6" width="41" height="25.2" rx="7.6" fill="none" stroke="#A78BFA" stroke-width="4.5" />
+        <!-- Bold rounded "T" -->
+        <path d="M20.4 30.2 H29.4 M24.9 30.2 V39.2" fill="none" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" />
+        <!-- Bold rounded "V" -->
+        <path d="M33.6 30.2 L38.1 39.2 L42.6 30.2" fill="none" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Thick horizontal base stand with stem -->
+        <path d="M32 46.8 V51.2 M23.2 51.8 H40.8" fill="none" stroke="#A78BFA" stroke-width="4.5" stroke-linecap="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================================
+       FLOATING GLASS TOP NAVBAR (Centered Pill Links + Lang Toggle + CTA)
+       ========================================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto nav-entrance pointer-events-auto">
+      <div class="glass-nav rounded-2xl sm:rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+
+        <!-- Brand Logo + SUTV Wordmark -->
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(167,139,250,0.3)]" aria-label="SUTV Official Logo">
+            <use href="#sutv-logo-mark"></use>
+          </svg>
+          <span dir="ltr" class="brand-wordmark text-2xl font-bold tracking-tight flex items-center">
+            <span class="text-white">SU</span><span class="text-royalAccent drop-shadow-[0_0_12px_rgba(124,58,237,0.75)]">TV</span>
+          </span>
+        </a>
+
+        <!-- Centered Floating Pill Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-obsidian/65 border border-lavender/15">
+          <a href="#features" class="px-4 py-1.5 rounded-full text-sm font-medium text-lilacMuted hover:text-white hover:bg-lavender/10 transition-all" data-i18n="navFeatures">المميزات</a>
+          <a href="#preview" class="px-4 py-1.5 rounded-full text-sm font-medium text-lilacMuted hover:text-white hover:bg-lavender/10 transition-all" data-i18n="navPreview">المعاينة</a>
+          <a href="#install" class="px-4 py-1.5 rounded-full text-sm font-medium text-lilacMuted hover:text-white hover:bg-lavender/10 transition-all" data-i18n="navInstall">طريقة التثبيت</a>
+          <a href="#faq" class="px-4 py-1.5 rounded-full text-sm font-medium text-lilacMuted hover:text-white hover:bg-lavender/10 transition-all" data-i18n="navFaq">الأسئلة الشائعة</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + Download CTA + Mobile Trigger -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Language Toggle Button -->
+          <button id="langToggleBtn" type="button"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-glassCard/90 border border-lavender/20 text-xs sm:text-sm font-semibold text-white hover:border-lavender/50 hover:bg-royalAccent/20 transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-lavender shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span id="langToggleLabel">English</span>
+          </button>
+
+          <!-- Glowing Download APK Pill CTA -->
+          <button type="button" data-open-download
+                  class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-royal text-sm font-bold text-white cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="navDownload">تحميل APK</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation"
+                  class="lg:hidden w-10 h-10 rounded-full bg-glassCard border border-lavender/20 flex items-center justify-center text-white hover:border-lavender/50 transition-colors cursor-pointer">
+            <svg id="mobileMenuIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden mt-2 glass-nav rounded-2xl p-3 space-y-1">
+        <a href="#features" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-lilacMuted hover:text-white hover:bg-lavender/10 transition-colors" data-i18n="navFeatures">المميزات</a>
+        <a href="#preview" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-lilacMuted hover:text-white hover:bg-lavender/10 transition-colors" data-i18n="navPreview">المعاينة</a>
+        <a href="#install" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-lilacMuted hover:text-white hover:bg-lavender/10 transition-colors" data-i18n="navInstall">طريقة التثبيت</a>
+        <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-lilacMuted hover:text-white hover:bg-lavender/10 transition-colors" data-i18n="navFaq">الأسئلة الشائعة</a>
+        <div class="pt-2">
+          <button type="button" data-open-download
+                  class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full btn-royal text-sm font-bold text-white cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-i18n="heroDownloadBtn">تحميل تطبيق SUTV APK</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================================
+         HERO SECTION + 3D CONCENTRIC DOTTED PARTICLE VORTEX CANVAS
+         ========================================================================= -->
+    <section id="heroSection" class="relative min-h-screen flex items-center pt-28 pb-20 sm:pt-32 sm:pb-28 overflow-hidden bg-obsidian">
+      <!-- Interactive 3D Concentric Dotted Particle Vortex Canvas -->
+      <canvas id="vortexCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+      <!-- Soft Royal Purple Radial Spotlight Floor & Edge Vignette -->
+      <div class="absolute inset-0 hero-radial-floor pointer-events-none z-0"></div>
+      <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent pointer-events-none z-10"></div>
+
+      <!-- Foreground Hero Content -->
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Hero Text & Download Actions Column -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-start">
+            <!-- Staggered Version Pill Badge -->
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-glassCard/80 border border-lavender/25 backdrop-blur-md shadow-[0_0_24px_rgba(124,58,237,0.28)]" style="--stagger-delay: 120ms;">
+              <span class="w-2 h-2 rounded-full bg-lavender live-dot"></span>
+              <span class="text-xs sm:text-sm font-semibold text-lavender tracking-wide" data-i18n="heroBadge">الإصدار 1.0 • VIP مفتوح بالكامل</span>
+            </div>
+
+            <!-- Word-by-Word Blur-to-Sharp Animated Headline -->
+            <h1 id="heroHeadline" class="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.2] tracking-tight text-white">
+              <!-- Populated dynamically with .hero-word spans for blur-to-sharp reveal -->
+            </h1>
+
+            <!-- Staggered Subheadline -->
+            <p class="hero-stagger text-base sm:text-lg text-lilacMuted max-w-2xl mx-auto lg:mx-0 leading-relaxed" style="--stagger-delay: 520ms;" data-i18n="heroSubtitle">
+              الجيل الجديد من البث الرياضي والترفيهي على أندرويد. تابع أكثر من 53 مباراة يومياً و896 قناة عالمية بجودة FHD و4K، مع مزامنة تلقائية للتوقيت المحلي وواجهة عربية وإنجليزية فائقة السلاسة.
+            </p>
+
+            <!-- Staggered Primary & Secondary CTA Buttons -->
+            <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1" style="--stagger-delay: 640ms;">
+              <button type="button" data-open-download
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full btn-royal text-base font-bold text-white cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="heroDownloadBtn">تحميل تطبيق SUTV APK</span>
+              </button>
+
+              <a href="https://t.me/sutv_sutv" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-glassCard/75 backdrop-blur-md border border-lavender/25 text-base font-semibold text-white hover:border-lavender/55 hover:bg-royalAccent/20 transition-all active:scale-[0.985]">
+                <svg class="w-5 h-5 text-lavender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2L11 13" />
+                  <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                </svg>
+                <span data-i18n="heroTelegramBtn">قناة تيليجرام الرسمية</span>
+              </a>
+            </div>
+
+            <!-- Staggered Quick Metadata Pills -->
+            <div class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-2 text-xs sm:text-sm text-lilacMuted" style="--stagger-delay: 760ms;">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deepRoyal/85 border border-lavender/20 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-white font-semibold" data-i18n="metaVersion">الإصدار 1.0</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deepRoyal/85 border border-lavender/20 backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5 text-lavender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                <span data-i18n="metaVip">VIP مفتوح</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deepRoyal/85 border border-lavender/20 backdrop-blur-sm" dir="ltr">
+                <span>29.6 MB</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-deepRoyal/85 border border-lavender/20 backdrop-blur-sm" dir="ltr">
+                <span>Android 8.0+</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Live Android SUTV Phone Mockup Column (#preview anchor) -->
+          <div id="preview" class="lg:col-span-5 flex justify-center scroll-mt-28">
+            <div class="phone-entrance-wrap w-full max-w-[356px] sm:max-w-[372px]">
+              <div class="phone-tilt-stage">
+                <div class="phone-levitate-wrap">
+                  <div id="phoneTiltBody" class="phone-tilt-body relative">
+
+                    <!-- Ambient Royal Violet Glow behind Phone -->
+                    <div class="absolute -inset-6 rounded-[52px] bg-gradient-to-tr from-royalAccent/35 via-royalBright/20 to-lavender/20 blur-3xl pointer-events-none"></div>
+
+                    <!-- Realistic Android Smartphone Outer Chassis -->
+                    <div class="relative rounded-[44px] bg-[#0F081B] p-2.5 border-[2.5px] border-lavender/30 shadow-phoneAmbient">
+                      <!-- Top Speaker / Camera Island -->
+                      <div class="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-black/95 px-4 py-1 rounded-full border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-[#24163D] ring-1 ring-lavender/50"></span>
+                      </div>
+
+                      <!-- Phone Inner Display -->
+                      <div class="relative rounded-[35px] bg-[#0A0514] overflow-hidden border border-lavender/15 flex flex-col h-[610px] sm:h-[630px]">
+
+                        <!-- Android Status Bar -->
+                        <div dir="ltr" class="flex items-center justify-between px-5 pt-3 pb-1.5 text-[11px] font-semibold text-white/80 shrink-0">
+                          <span>20:45</span>
+                          <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] text-lavender font-bold">5G</span>
+                            <div class="w-5 h-2.5 rounded-sm border border-white/60 p-[1px] flex items-center">
+                              <div class="w-3.5 h-full bg-lavender rounded-[1px]"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- SUTV In-App Top Bar -->
+                        <div class="flex items-center justify-between px-3.5 py-2 border-b border-lavender/15 bg-[#120822]/95 shrink-0">
+                          <div class="flex items-center gap-2">
+                            <svg class="w-7 h-7 shrink-0">
+                              <use href="#sutv-logo-mark"></use>
+                            </svg>
+                            <span dir="ltr" class="brand-wordmark text-sm font-bold flex items-center">
+                              <span class="text-white">SU</span><span class="text-royalAccent">TV</span>
+                            </span>
+                          </div>
+
+                          <div class="flex items-center gap-1.5">
+                            <button id="phoneLangIndicator" type="button"
+                                    class="px-2.5 py-1 rounded-full bg-glassCard border border-lavender/20 text-[10px] font-semibold text-lavender hover:border-lavender/45 transition-colors cursor-pointer">
+                              العربية
+                            </button>
+                            <button id="phoneRefreshBtn" type="button" aria-label="Sync matches"
+                                    class="w-7 h-7 rounded-full bg-glassCard border border-lavender/20 flex items-center justify-center text-white/85 hover:text-lavender transition-colors cursor-pointer">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                                <polyline points="21 3 21 9 15 9" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Scrollable In-App Dynamic Screen Body -->
+                        <div id="phoneScreenContent" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3.5">
+                          <!-- Rendered dynamically by JS for Home / Matches / Categories tabs -->
+                        </div>
+
+                        <!-- SUTV In-App Bottom Navigation Bar -->
+                        <div class="grid grid-cols-3 items-center px-2.5 py-2.5 bg-[#120822] border-t border-lavender/15 shrink-0">
+                          <button type="button" data-phone-view="home" class="phone-nav-btn flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="nav-pill px-4 py-1 rounded-full bg-gradient-to-r from-royalAccent to-royalBright text-white transition-all">
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="15" rx="2" />
+                                <polyline points="17 2 12 7 7 2" />
+                              </svg>
+                            </span>
+                            <span class="nav-text text-[10px] font-bold text-white" data-i18n="phoneNavHome">الرئيسية</span>
+                          </button>
+
+                          <button type="button" data-phone-view="matches" class="phone-nav-btn flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="nav-pill px-4 py-1 rounded-full text-lilacMuted transition-all relative">
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" />
+                              </svg>
+                              <span class="absolute -top-0.5 right-1.5 px-1.5 py-[0.5px] rounded-full bg-rose-500 text-[8px] font-bold text-white leading-tight">53</span>
+                            </span>
+                            <span class="nav-text text-[10px] font-medium text-lilacMuted" data-i18n="phoneNavMatches">المباريات</span>
+                          </button>
+
+                          <button type="button" data-phone-view="categories" class="phone-nav-btn flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="nav-pill px-4 py-1 rounded-full text-lilacMuted transition-all">
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                              </svg>
+                            </span>
+                            <span class="nav-text text-[10px] font-medium text-lilacMuted" data-i18n="phoneNavCategories">الأقسام</span>
+                          </button>
+                        </div>
+
+                        <!-- In-Phone Floating Status Toast -->
+                        <div id="phoneToast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-16 left-1/2 -translate-x-1/2 w-[88%] px-3 py-2 rounded-xl bg-glassCard/95 border border-lavender/40 text-center text-[11px] font-semibold text-white shadow-lg z-30"></div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         APP STATS STRIP (4 Sleek Spotlight Glass Cards)
+         ========================================================================= -->
+    <section class="py-10 sm:py-14 relative z-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Stat 1 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-5 sm:p-6 text-center flex flex-col items-center" style="--reveal-delay: 0ms;">
+            <div class="w-11 h-11 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2 12 7z" />
+              </svg>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white" dir="ltr">53+</div>
+            <div class="text-xs sm:text-sm text-lilacMuted mt-1 font-medium" data-i18n="stat1Label">مباراة يومياً</div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-5 sm:p-6 text-center flex flex-col items-center" style="--reveal-delay: 80ms;">
+            <div class="w-11 h-11 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="15" rx="2" />
+                <polyline points="17 2 12 7 7 2" />
+              </svg>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white" dir="ltr">896+</div>
+            <div class="text-xs sm:text-sm text-lilacMuted mt-1 font-medium" data-i18n="stat2Label">قناة بث مباشر</div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-5 sm:p-6 text-center flex flex-col items-center" style="--reveal-delay: 160ms;">
+            <div class="w-11 h-11 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white" dir="ltr">FHD / 4K</div>
+            <div class="text-xs sm:text-sm text-lilacMuted mt-1 font-medium" data-i18n="stat3Label">بث فائق بدون تقطيع</div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-5 sm:p-6 text-center flex flex-col items-center" style="--reveal-delay: 240ms;">
+            <div class="w-11 h-11 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="stat4Value">VIP مجاني</div>
+            <div class="text-xs sm:text-sm text-lilacMuted mt-1 font-medium" data-i18n="stat4Label">بدون اشتراك أو تسجيل</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         KEY FEATURES GRID (6 Spotlight Glass Cards with 2px Inline SVG Icons)
+         ========================================================================= -->
+    <section id="features" class="py-16 sm:py-24 scroll-mt-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-14 space-y-3.5">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-glassCard border border-lavender/25 text-xs font-semibold text-lavender" data-i18n="featuresTag">مميزات SUTV</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight" data-i18n="featuresHeading">تجربة مشاهدة فاخرة بمواصفات متكاملة</h2>
+          <p class="text-sm sm:text-base text-lilacMuted leading-relaxed" data-i18n="featuresSub">كل تفصيلة في التطبيق صُممت لتمنحك سرعة فائقة، ثباتاً في البث، ودقة في عرض جدول المباريات والقنوات.</p>
+        </div>
+
+        <!-- 6 Feature Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Feature 1: Auto-Synced Live Matches -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 0ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat1Title">مزامنة تلقائية للمباريات (53+ يومياً)</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat1Desc">جدول محدث لحظياً لجميع البطولات الأوروبية والعربية مع النتائج المباشرة وربط فوري بالقنوات الناقلة بضغطة واحدة.</p>
+          </div>
+
+          <!-- Feature 2: 896+ FHD/4K Channels -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 80ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+                <polygon points="10 7.5 15 10 10 12.5 10 7.5" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat2Title">أكثر من 896 قناة بجودة FHD و4K</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat2Desc">مكتبة متكاملة تضم باقات beIN Sport وOSN وShahid وقنوات الرياضة والأفلام والأطفال بخيارات جودة متعددة.</p>
+          </div>
+
+          <!-- Feature 3: Bilingual Arabic & English -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 160ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat3Title">دعم ثنائي اللغة (العربية والإنجليزية)</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat3Desc">بدّل واجهة التطبيق بالكامل مع أسماء الفرق والدوريات بين العربية والإنجليزية فوراً بتصميم متناسق وخطوط واضحة.</p>
+          </div>
+
+          <!-- Feature 4: Local Timezone Smart Sync -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 240ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat4Title">توقيت محلي ذكي بدون انقطاع</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat4Desc">تحويل تلقائي لمواعيد انطلاق كل مباراة إلى توقيت هاتفك المحلي مع معالجة ذكية لفارق التوقيت بعد منتصف الليل.</p>
+          </div>
+
+          <!-- Feature 5: Fast Anti-Freeze Servers -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 320ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat5Title">سيرفرات سريعة مضادة للتقطيع</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat5Desc">خوادم بث محسّنة تتحمل الضغط العالي في مباريات القمة وتمنحك تشغيلًا فورياً مع التبديل السلس بين الجودات.</p>
+          </div>
+
+          <!-- Feature 6: Lightweight VIP Unlocked -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-6 sm:p-7 space-y-4" style="--reveal-delay: 400ms;">
+            <div class="w-12 h-12 rounded-2xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="feat6Title">حجم خفيف وتجربة VIP مفتوحة</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="feat6Desc">ملف APK خفيف بحجم 29.6 ميجابايت فقط، مفتوح المزايا بالكامل بدون اشتراكات أو حسابات أو تعقيد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3-STEP INSTALLATION GUIDE
+         ========================================================================= -->
+    <section id="install" class="py-16 sm:py-24 scroll-mt-24 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-14 space-y-3.5">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-glassCard border border-lavender/25 text-xs font-semibold text-lavender" data-i18n="installTag">خطوات التثبيت</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight" data-i18n="installHeading">ثبّت SUTV على جهازك في 3 خطوات</h2>
+          <p class="text-sm sm:text-base text-lilacMuted" data-i18n="installSub">تثبيت مباشر وسريع في أقل من دقيقة على هواتف الأندرويد وAndroid TV.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 1 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-7 text-center flex flex-col items-center" style="--reveal-delay: 0ms;">
+            <div class="w-12 h-12 rounded-full btn-royal text-white font-extrabold text-lg flex items-center justify-center mb-5">01</div>
+            <div class="w-14 h-14 rounded-2xl bg-deepRoyal border border-lavender/25 flex items-center justify-center text-lavender mb-4">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step1Title">حمّل ملف SUTV.apk</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="step1Desc">اضغط على زر التحميل للحصول على النسخة الرسمية والمفحوصة من التطبيق مباشرة على هاتفك.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-7 text-center flex flex-col items-center" style="--reveal-delay: 110ms;">
+            <div class="w-12 h-12 rounded-full btn-royal text-white font-extrabold text-lg flex items-center justify-center mb-5">02</div>
+            <div class="w-14 h-14 rounded-2xl bg-deepRoyal border border-lavender/25 flex items-center justify-center text-lavender mb-4">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step2Title">فعّل المصادر غير المعروفة</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="step2Desc">عند فتح ملف الـ APK، اختر «السماح من هذا المصدر» في إعدادات أندرويد لمرة واحدة فقط.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal-on-scroll spotlight-card rounded-3xl p-7 text-center flex flex-col items-center" style="--reveal-delay: 220ms;">
+            <div class="w-12 h-12 rounded-full btn-royal text-white font-extrabold text-lg flex items-center justify-center mb-5">03</div>
+            <div class="w-14 h-14 rounded-2xl bg-deepRoyal border border-lavender/25 flex items-center justify-center text-lavender mb-4">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2" data-i18n="step3Title">ثبّت واستمتع بالبث</h3>
+            <p class="text-sm text-lilacMuted leading-relaxed" data-i18n="step3Desc">اضغط «تثبيت» ثم افتح SUTV لمشاهدة مباريات اليوم وأكثر من 896 قناة مباشرة فوراً.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FAQ ACCORDION (4 Concise Questions)
+         ========================================================================= -->
+    <section id="faq" class="py-16 sm:py-24 scroll-mt-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll text-center max-w-2xl mx-auto mb-12 space-y-3.5">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-glassCard border border-lavender/25 text-xs font-semibold text-lavender" data-i18n="faqTag">الأسئلة الشائعة</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="faqHeading">إجابات سريعة حول SUTV</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <!-- FAQ 1 -->
+          <div class="reveal-on-scroll faq-item is-open spotlight-card rounded-2xl" style="--reveal-delay: 0ms;">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-start cursor-pointer">
+              <span class="text-base sm:text-lg font-semibold text-white" data-i18n="faq1Q">هل تطبيق SUTV مجاني بالكامل بنسخة VIP مفتوحة؟</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full bg-deepRoyal border border-lavender/20 flex items-center justify-center text-lavender transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content-wrap">
+              <div class="faq-content-inner">
+                <p class="px-6 pb-5 pt-3 text-sm sm:text-base text-lilacMuted leading-relaxed border-t border-lavender/12" data-i18n="faq1A">
+                  نعم، التطبيق مجاني 100% ويأتي بوضع VIP Unlocked مفعل تلقائياً دون الحاجة لاشتراك شهري أو تسجيل حساب أو أكواد تفعيل.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="reveal-on-scroll faq-item spotlight-card rounded-2xl" style="--reveal-delay: 70ms;">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-start cursor-pointer">
+              <span class="text-base sm:text-lg font-semibold text-white" data-i18n="faq2Q">كيف أتأكد من أن ملف SUTV.apk آمن تماماً؟</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full bg-deepRoyal border border-lavender/20 flex items-center justify-center text-lavender transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content-wrap">
+              <div class="faq-content-inner">
+                <p class="px-6 pb-5 pt-3 text-sm sm:text-base text-lilacMuted leading-relaxed border-t border-lavender/12" data-i18n="faq2A">
+                  النسخة المتوفرة هنا هي الحزمة الرسمية الموقعة مباشرة من فريق SUTV، خالية من البرمجيات الضارة ومرفقة ببصمة التحقق SHA-256 داخل نافذة التحميل، ولا تطلب أي أذونات غير ضرورية.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="reveal-on-scroll faq-item spotlight-card rounded-2xl" style="--reveal-delay: 140ms;">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-start cursor-pointer">
+              <span class="text-base sm:text-lg font-semibold text-white" data-i18n="faq3Q">ما هي أجهزة الأندرويد والتلفاز المدعومة؟</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full bg-deepRoyal border border-lavender/20 flex items-center justify-center text-lavender transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content-wrap">
+              <div class="faq-content-inner">
+                <p class="px-6 pb-5 pt-3 text-sm sm:text-base text-lilacMuted leading-relaxed border-t border-lavender/12" data-i18n="faq3A">
+                  يعمل SUTV بسلاسة على جميع هواتف الأندرويد، الأجهزة اللوحية، وأجهزة Android TV وTV Box بنظام Android 8.0 أو أحدث، ويمكن تثبيته على الشاشات الذكية عبر Downloader أو USB.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="reveal-on-scroll faq-item spotlight-card rounded-2xl" style="--reveal-delay: 210ms;">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-start cursor-pointer">
+              <span class="text-base sm:text-lg font-semibold text-white" data-i18n="faq4Q">كيف يتم تحديث جدول المباريات والقنوات تلقائياً؟</span>
+              <span class="faq-chevron shrink-0 w-9 h-9 rounded-full bg-deepRoyal border border-lavender/20 flex items-center justify-center text-lavender transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-content-wrap">
+              <div class="faq-content-inner">
+                <p class="px-6 pb-5 pt-3 text-sm sm:text-base text-lilacMuted leading-relaxed border-t border-lavender/12" data-i18n="faq4A">
+                  يرتبط التطبيق بمزامنة سحابية آلية تحدث أكثر من 53 مباراة يومياً باللغتين العربية والإنجليزية وتجدد روابط القنوات في الخلفية دون الحاجة لإعادة تحميل التطبيق.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FINAL LUXURY CTA BANNER
+         ========================================================================= -->
+    <section class="py-12 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll relative rounded-[32px] overflow-hidden border border-lavender/25 bg-gradient-to-br from-[#21103C] via-[#150A28] to-[#0B0516] p-8 sm:p-14 text-center shadow-royalGlow">
+          <div class="absolute -top-28 -right-24 w-72 h-72 rounded-full bg-royalAccent/25 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-28 -left-24 w-72 h-72 rounded-full bg-royalBright/20 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+            <div class="flex justify-center">
+              <svg class="w-16 h-16 drop-shadow-[0_0_24px_rgba(167,139,250,0.42)]">
+                <use href="#sutv-logo-mark"></use>
+              </svg>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="ctaHeading">ابدأ المشاهدة الآن بجودة استثنائية</h2>
+            <p class="text-sm sm:text-base text-lilacMuted leading-relaxed" data-i18n="ctaSub">حمّل SUTV v1.0 مجاناً واستمتع ببث مباشر مستقر لجميع المباريات وأشهر القنوات العالمية على هاتفك الأندرويد.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <button type="button" data-open-download
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full btn-royal text-base font-bold text-white cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="ctaDownloadBtn">تحميل SUTV.apk الآن</span>
+              </button>
+              <a href="https://t.me/sutv_sutv" target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-obsidian/70 border border-lavender/25 text-base font-semibold text-white hover:border-lavender/55 hover:bg-obsidian transition-all">
+                <svg class="w-5 h-5 text-lavender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2L11 13" />
+                  <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                </svg>
+                <span data-i18n="heroTelegramBtn">قناة تيليجرام الرسمية</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       CLEAN FOOTER
+       ========================================================================= -->
+  <footer class="border-t border-lavender/15 bg-[#07030D] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Official Logo & Version -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="#top" class="flex items-center gap-2.5">
+            <svg class="w-9 h-9">
+              <use href="#sutv-logo-mark"></use>
+            </svg>
+            <span dir="ltr" class="brand-wordmark text-xl font-bold">
+              <span class="text-white">SU</span><span class="text-royalAccent">TV</span>
+            </span>
+          </a>
+          <span class="px-3 py-1 rounded-full bg-glassCard border border-lavender/20 text-xs font-semibold text-lavender">v1.0 • VIP Unlocked</span>
+        </div>
+
+        <!-- Quick Links & Telegram -->
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-sm text-lilacMuted">
+          <a href="#features" class="hover:text-white transition-colors" data-i18n="navFeatures">المميزات</a>
+          <a href="#preview" class="hover:text-white transition-colors" data-i18n="navPreview">المعاينة</a>
+          <a href="#install" class="hover:text-white transition-colors" data-i18n="navInstall">طريقة التثبيت</a>
+          <a href="#faq" class="hover:text-white transition-colors" data-i18n="navFaq">الأسئلة الشائعة</a>
+          <a href="https://t.me/sutv_sutv" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-glassCard border border-lavender/25 text-lavender hover:text-white hover:border-lavender/50 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-lavender/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilacMuted/80">
+        <p data-i18n="footerCopy">© 2026 SUTV. جميع الحقوق محفوظة.</p>
+        <p data-i18n="footerNote">البوابة الرسمية لتحميل تطبيق SUTV للأندرويد.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SMART DOWNLOAD MODAL (3-Second Progress + SHA-256 + Direct APK + Telegram)
+       ========================================================================= -->
+  <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="downloadModalCard" class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-[#1A0E30] to-[#11081F] border border-lavender/30 p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.88)] transform transition-all duration-300">
+      <!-- Close Button -->
+      <button id="closeModalBtn" type="button" aria-label="Close modal"
+              class="absolute top-4 end-4 w-9 h-9 rounded-full bg-deepRoyal border border-lavender/20 flex items-center justify-center text-lilacMuted hover:text-white hover:border-lavender/55 transition-colors cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <svg class="w-12 h-12 shrink-0">
+          <use href="#sutv-logo-mark"></use>
+        </svg>
+        <div>
+          <h3 class="text-lg font-bold text-white" data-i18n="modalTitle">تحميل تطبيق SUTV الرسمي</h3>
+          <p class="text-xs text-lilacMuted mt-0.5" dir="ltr">SUTV.apk • v1.0 • 29.6 MB</p>
+        </div>
+      </div>
+
+      <!-- Verification Badges -->
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-xs font-semibold text-emerald-300">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span data-i18n="modalSafeBadge">آمن ومفحوص</span>
+        </span>
+        <span class="px-3 py-1 rounded-full bg-deepRoyal border border-lavender/20 text-xs font-medium text-lilacMuted" dir="ltr">Android 8.0+</span>
+        <span class="px-3 py-1 rounded-full bg-deepRoyal border border-lavender/20 text-xs font-semibold text-lavender">VIP Unlocked</span>
+      </div>
+
+      <!-- 3-Second Animated Preparation Progress Box -->
+      <div class="rounded-2xl bg-obsidian/85 border border-lavender/20 p-4 mb-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2.5">
+          <span id="downloadStatusText" class="text-white">جارٍ تجهيز رابط التحميل المباشر...</span>
+          <span id="downloadPercentText" class="text-lavender font-bold" dir="ltr">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-deepRoyal overflow-hidden">
+          <div id="downloadProgressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-royalAccent via-royalBright to-lavender transition-all duration-100"></div>
+        </div>
+        <p id="downloadSubHint" class="text-xs text-lilacMuted mt-2.5" data-i18n="modalCountdownHint">يتم التحقق من سلامة الحزمة وتجهيز السيرفر...</p>
+      </div>
+
+      <!-- Direct APK Download Link & Telegram Link -->
+      <div class="space-y-2.5 mb-4">
+        <a id="directApkLink" href="https://github.com/Souhaibdebabi2006/sutv-web/releases/latest/download/SUTV.apk" download="SUTV.apk"
+           class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full btn-royal text-sm font-bold text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="modalDirectBtn">تحميل مباشر (SUTV.apk)</span>
+        </a>
+
+        <a href="https://t.me/sutv_sutv" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deepRoyal border border-lavender/20 text-xs sm:text-sm font-semibold text-lilacMuted hover:text-white hover:border-lavender/50 transition-all">
+          <svg class="w-4 h-4 text-lavender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13" />
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+          </svg>
+          <span data-i18n="modalTelegramBtn">التحميل عبر قناة تيليجرام الرسمية</span>
+        </a>
+      </div>
+
+      <!-- Copyable SHA-256 Verification Checksum -->
+      <div class="rounded-xl bg-deepRoyal/80 border border-lavender/15 px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span class="block text-[10px] uppercase tracking-wider text-lilacMuted font-semibold">SHA-256 Checksum</span>
+          <code id="shaHashValue" dir="ltr" class="block text-[11px] text-lavender/90 truncate">e273cfdb1784ac4b2712461803c6475521579be7df5ae9ddd658b3cad301b4b8</code>
+        </div>
+        <button id="copyShaBtn" type="button"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-obsidian border border-lavender/25 text-xs font-semibold text-white hover:border-lavender/55 transition-colors cursor-pointer"
+                data-i18n="modalCopyBtn">نسخ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Non-Blocking Toast Message -->
+  <div id="globalToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-5 py-3 rounded-full bg-glassCard border border-lavender/40 text-sm font-semibold text-white shadow-royalGlow text-center max-w-[90vw]"></div>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT (3D Vortex Canvas, Motions, i18n, Live Phone UI, Modal)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -----------------------------------------------------------------------
+       * 1. BILINGUAL CONTENT DICTIONARY (Arabic RTL Default & English LTR)
+       * ----------------------------------------------------------------------- */
+      const i18n = {
+        ar: {
+          pageTitle: 'SUTV — الموقع الرسمي لتحميل تطبيق البث المباشر',
+          langSwitchLabel: 'English',
+          phoneLangText: 'العربية',
+          navFeatures: 'المميزات',
+          navPreview: 'المعاينة',
+          navInstall: 'طريقة التثبيت',
+          navFaq: 'الأسئلة الشائعة',
+          navDownload: 'تحميل APK',
+          heroBadge: 'الإصدار 1.0 • VIP مفتوح بالكامل',
+          heroLine1: 'شاهد جميع المباريات والقنوات',
+          heroLine2: 'بجودة فائقة وبدون تقطيع',
+          heroSubtitle: 'الجيل الجديد من البث الرياضي والترفيهي على أندرويد. تابع أكثر من 53 مباراة يومياً و896 قناة عالمية بجودة FHD و4K، مع مزامنة تلقائية للتوقيت المحلي وواجهة عربية وإنجليزية فائقة السلاسة.',
+          heroDownloadBtn: 'تحميل تطبيق SUTV APK',
+          heroTelegramBtn: 'قناة تيليجرام الرسمية',
+          metaVersion: 'الإصدار 1.0',
+          metaVip: 'VIP مفتوح',
+          phoneNavHome: 'الرئيسية',
+          phoneNavMatches: 'المباريات',
+          phoneNavCategories: 'الأقسام',
+          phoneMatchesHeader: 'مباريات اليوم',
+          phoneWatchLive: 'شاهد الآن',
+          phoneLiveTag: 'مباشر',
+          phoneSoonTag: 'اليوم',
+          phoneFinishedTag: 'انتهت',
+          phoneBroadcast: 'القناة الناقلة',
+          phoneAllCat: 'الكل',
+          phoneCategoriesTitle: 'تصفح الأقسام',
+          phoneMatchesPageSub: 'مزامنة مباشرة بتوقيتك المحلي',
+          phoneToastSync: 'تمت مزامنة الـ 53 مباراة بنجاح',
+          phoneToastOpenApp: 'حمّل تطبيق SUTV لتشغيل البث المباشر',
+          stat1Label: 'مباراة يومياً',
+          stat2Label: 'قناة بث مباشر',
+          stat3Label: 'بث فائق بدون تقطيع',
+          stat4Value: 'VIP مجاني',
+          stat4Label: 'بدون اشتراك أو تسجيل',
+          featuresTag: 'مميزات SUTV',
+          featuresHeading: 'تجربة مشاهدة فاخرة بمواصفات متكاملة',
+          featuresSub: 'كل تفصيلة في التطبيق صُممت لتمنحك سرعة فائقة، ثباتاً في البث، ودقة في عرض جدول المباريات والقنوات.',
+          feat1Title: 'مزامنة تلقائية للمباريات (53+ يومياً)',
+          feat1Desc: 'جدول محدث لحظياً لجميع البطولات الأوروبية والعربية مع النتائج المباشرة وربط فوري بالقنوات الناقلة بضغطة واحدة.',
+          feat2Title: 'أكثر من 896 قناة بجودة FHD و4K',
+          feat2Desc: 'مكتبة متكاملة تضم باقات beIN Sport وOSN وShahid وقنوات الرياضة والأفلام والأطفال بخيارات جودة متعددة.',
+          feat3Title: 'دعم ثنائي اللغة (العربية والإنجليزية)',
+          feat3Desc: 'بدّل واجهة التطبيق بالكامل مع أسماء الفرق والدوريات بين العربية والإنجليزية فوراً بتصميم متناسق وخطوط واضحة.',
+          feat4Title: 'توقيت محلي ذكي بدون انقطاع',
+          feat4Desc: 'تحويل تلقائي لمواعيد انطلاق كل مباراة إلى توقيت هاتفك المحلي مع معالجة ذكية لفارق التوقيت بعد منتصف الليل.',
+          feat5Title: 'سيرفرات سريعة مضادة للتقطيع',
+          feat5Desc: 'خوادم بث محسّنة تتحمل الضغط العالي في مباريات القمة وتمنحك تشغيلًا فورياً مع التبديل السلس بين الجودات.',
+          feat6Title: 'حجم خفيف وتجربة VIP مفتوحة',
+          feat6Desc: 'ملف APK خفيف بحجم 29.6 ميجابايت فقط، مفتوح المزايا بالكامل بدون اشتراكات أو حسابات أو تعقيد.',
+          installTag: 'خطوات التثبيت',
+          installHeading: 'ثبّت SUTV على جهازك في 3 خطوات',
+          installSub: 'تثبيت مباشر وسريع في أقل من دقيقة على هواتف الأندرويد وAndroid TV.',
+          step1Title: 'حمّل ملف SUTV.apk',
+          step1Desc: 'اضغط على زر التحميل للحصول على النسخة الرسمية والمفحوصة من التطبيق مباشرة على هاتفك.',
+          step2Title: 'فعّل المصادر غير المعروفة',
+          step2Desc: 'عند فتح ملف الـ APK، اختر «السماح من هذا المصدر» في إعدادات أندرويد لمرة واحدة فقط.',
+          step3Title: 'ثبّت واستمتع بالبث',
+          step3Desc: 'اضغط «تثبيت» ثم افتح SUTV لمشاهدة مباريات اليوم وأكثر من 896 قناة مباشرة فوراً.',
+          faqTag: 'الأسئلة الشائعة',
+          faqHeading: 'إجابات سريعة حول SUTV',
+          faq1Q: 'هل تطبيق SUTV مجاني بالكامل بنسخة VIP مفتوحة؟',
+          faq1A: 'نعم، التطبيق مجاني 100% ويأتي بوضع VIP Unlocked مفعل تلقائياً دون الحاجة لاشتراك شهري أو تسجيل حساب أو أكواد تفعيل.',
+          faq2Q: 'كيف أتأكد من أن ملف SUTV.apk آمن تماماً؟',
+          faq2A: 'النسخة المتوفرة هنا هي الحزمة الرسمية الموقعة مباشرة من فريق SUTV، خالية من البرمجيات الضارة ومرفقة ببصمة التحقق SHA-256 داخل نافذة التحميل، ولا تطلب أي أذونات غير ضرورية.',
+          faq3Q: 'ما هي أجهزة الأندرويد والتلفاز المدعومة؟',
+          faq3A: 'يعمل SUTV بسلاسة على جميع هواتف الأندرويد، الأجهزة اللوحية، وأجهزة Android TV وTV Box بنظام Android 8.0 أو أحدث، ويمكن تثبيته على الشاشات الذكية عبر Downloader أو USB.',
+          faq4Q: 'كيف يتم تحديث جدول المباريات والقنوات تلقائياً؟',
+          faq4A: 'يرتبط التطبيق بمزامنة سحابية آلية تحدث أكثر من 53 مباراة يومياً باللغتين العربية والإنجليزية وتجدد روابط القنوات في الخلفية دون الحاجة لإعادة تحميل التطبيق.',
+          ctaHeading: 'ابدأ المشاهدة الآن بجودة استثنائية',
+          ctaSub: 'حمّل SUTV v1.0 مجاناً واستمتع ببث مباشر مستقر لجميع المباريات وأشهر القنوات العالمية على هاتفك الأندرويد.',
+          ctaDownloadBtn: 'تحميل SUTV.apk الآن',
+          footerCopy: '© 2026 SUTV. جميع الحقوق محفوظة.',
+          footerNote: 'البوابة الرسمية لتحميل تطبيق SUTV للأندرويد.',
+          modalTitle: 'تحميل تطبيق SUTV الرسمي',
+          modalSafeBadge: 'آمن ومفحوص',
+          modalPreparing: 'جارٍ تجهيز رابط التحميل المباشر...',
+          modalReady: 'ملف SUTV.apk جاهز للتحميل!',
+          modalCountdownHint: 'يتم التحقق من سلامة الحزمة وتجهيز السيرفر...',
+          modalReadyHint: 'يمكنك الآن الضغط على زر التحميل المباشر بالأسفل لحفظ التطبيق.',
+          modalDirectBtn: 'تحميل مباشر (SUTV.apk)',
+          modalTelegramBtn: 'التحميل عبر قناة تيليجرام الرسمية',
+          modalCopyBtn: 'نسخ',
+          modalCopied: 'تم النسخ',
+          toastShaCopied: 'تم نسخ بصمة التحقق SHA-256 بنجاح',
+          toastDownloadStarted: 'بدأ تحميل SUTV.apk — تفقد شريط التنزيلات',
+        },
+        en: {
+          pageTitle: 'SUTV — Official Android Live Sports & TV Streaming App',
+          langSwitchLabel: 'العربية',
+          phoneLangText: 'English',
+          navFeatures: 'Features',
+          navPreview: 'Preview',
+          navInstall: 'How to Install',
+          navFaq: 'FAQ',
+          navDownload: 'Download APK',
+          heroBadge: 'Version 1.0 • VIP Unlocked',
+          heroLine1: 'Experience the Next Generation',
+          heroLine2: 'of Live Sports & FHD TV',
+          heroSubtitle: 'Stream 53+ daily auto-synced live matches and 896+ global sports & entertainment channels in crisp FHD/4K — featuring smart local timezone sync, full Arabic & English support, and anti-freeze servers.',
+          heroDownloadBtn: 'Download SUTV APK',
+          heroTelegramBtn: 'Official Telegram',
+          metaVersion: 'Version 1.0',
+          metaVip: 'VIP Unlocked',
+          phoneNavHome: 'Home',
+          phoneNavMatches: 'Matches',
+          phoneNavCategories: 'Categories',
+          phoneMatchesHeader: "Today's Matches",
+          phoneWatchLive: 'Watch Live',
+          phoneLiveTag: 'LIVE',
+          phoneSoonTag: 'Today',
+          phoneFinishedTag: 'FT',
+          phoneBroadcast: 'Broadcast Channel',
+          phoneAllCat: 'All Channels',
+          phoneCategoriesTitle: 'Browse Categories',
+          phoneMatchesPageSub: 'Auto-synced to your local timezone',
+          phoneToastSync: '53 daily matches synced successfully',
+          phoneToastOpenApp: 'Install SUTV APK to play live streams',
+          stat1Label: 'Daily Matches',
+          stat2Label: 'Live Channels',
+          stat3Label: 'Anti-Freeze Quality',
+          stat4Value: 'VIP Free',
+          stat4Label: 'No Subscription Needed',
+          featuresTag: 'Why SUTV',
+          featuresHeading: 'Crafted for Effortless Live Streaming',
+          featuresSub: 'Every detail is engineered for ultra-fast channel switching, crystal-clear FHD/4K streams, and real-time match tracking.',
+          feat1Title: 'Auto-Synced Live Matches (53+ Daily)',
+          feat1Desc: 'Real-time match center covering top European & international leagues with live scores and one-tap channel links.',
+          feat2Title: '896+ FHD & 4K Live Channels',
+          feat2Desc: 'Curated access to beIN Sport, OSN, Shahid, sports, cinema, and kids packages with adaptive multi-quality playback.',
+          feat3Title: 'Bilingual Arabic & English Support',
+          feat3Desc: 'Instantly switch the entire UI, team names, and league titles between Arabic and English with refined typography.',
+          feat4Title: 'Local Timezone Smart Sync',
+          feat4Desc: 'Kickoff times automatically adapt to your device timezone with zero-gap midnight handling so matches never vanish.',
+          feat5Title: 'Fast Anti-Freeze Servers',
+          feat5Desc: 'High-capacity streaming architecture tuned for peak tournament traffic to keep major matches rock-solid.',
+          feat6Title: 'Lightweight VIP Unlocked Experience',
+          feat6Desc: 'Compact 29.6 MB Android package with every VIP feature unlocked out of the box — zero logins or hidden fees.',
+          installTag: 'Installation Guide',
+          installHeading: 'Install SUTV in 3 Simple Steps',
+          installSub: 'Ready to watch in under a minute on Android smartphones, tablets, and Android TV.',
+          step1Title: 'Download SUTV.apk',
+          step1Desc: 'Tap any Download APK button to save the verified official SUTV installation package to your device.',
+          step2Title: 'Allow Unknown Sources',
+          step2Desc: 'When opening the APK file, enable "Allow from this source" in Android settings (one-time prompt).',
+          step3Title: 'Install & Enjoy Live TV',
+          step3Desc: 'Tap Install, open SUTV, and stream today’s 53+ matches and 896+ live channels immediately.',
+          faqTag: 'FAQ',
+          faqHeading: 'Frequently Asked Questions',
+          faq1Q: 'Is SUTV completely free with VIP Unlocked?',
+          faq1A: 'Yes. SUTV is 100% free with VIP Unlocked enabled by default — no monthly subscription, account creation, or activation codes required.',
+          faq2Q: 'Is the SUTV.apk file safe and verified?',
+          faq2A: 'Absolutely. This is the official signed release straight from the SUTV team, clean of malware, verified with a SHA-256 checksum inside the download modal, and requesting no intrusive permissions.',
+          faq3Q: 'Which Android and TV devices are supported?',
+          faq3A: 'SUTV runs smoothly on Android phones, tablets, Android TV, and TV Boxes on Android 8.0 or newer. On TV devices you can sideload easily via Downloader or USB.',
+          faq4Q: 'How do matches and channels stay updated automatically?',
+          faq4A: 'Our cloud sync engine refreshes 53+ daily matches in both Arabic and English alongside active broadcast links automatically — no manual app re-download needed.',
+          ctaHeading: 'Ready to Stream Tonight’s Match?',
+          ctaSub: 'Download SUTV v1.0 for free and unlock instant FHD/4K access to live tournaments and 896+ channels.',
+          ctaDownloadBtn: 'Download SUTV.apk Now',
+          footerCopy: '© 2026 SUTV. All rights reserved.',
+          footerNote: 'Official Android APK download portal for SUTV.',
+          modalTitle: 'Download Official SUTV',
+          modalSafeBadge: 'Safe & Verified',
+          modalPreparing: 'Preparing your direct download link...',
+          modalReady: 'SUTV.apk is ready to download!',
+          modalCountdownHint: 'Verifying package integrity and connecting to server...',
+          modalReadyHint: 'Tap the direct download button below to save the official APK.',
+          modalDirectBtn: 'Direct Download (SUTV.apk)',
+          modalTelegramBtn: 'Download via Official Telegram',
+          modalCopyBtn: 'Copy',
+          modalCopied: 'Copied',
+          toastShaCopied: 'SHA-256 checksum copied to clipboard',
+          toastDownloadStarted: 'Downloading SUTV.apk — check your downloads bar',
+        }
+      };
+
+      /* -----------------------------------------------------------------------
+       * 2. MOCKUP DATA (Exact SUTV Matches, Categories & Channels)
+       * ----------------------------------------------------------------------- */
+      const matchFixtures = [
+        {
+          leagueAr: 'الدوري الأوروبي',
+          leagueEn: 'UEFA Europa League',
+          homeAr: 'يوفنتوس',
+          homeEn: 'Juventus',
+          homeAbbr: 'JUV',
+          homeColor: 'from-white/25 to-slate-400/10 text-white border-white/30',
+          awayAr: 'أومونيا',
+          awayEn: 'Omonia',
+          awayAbbr: 'OMO',
+          awayColor: 'from-emerald-400/25 to-emerald-900/20 text-emerald-200 border-emerald-400/35',
+          score: '3 - 0',
+          time: '20:00',
+          status: 'live',
+          channel: 'beIN SPORTS Full HD 1'
+        },
+        {
+          leagueAr: 'الدوري الأوروبي',
+          leagueEn: 'UEFA Europa League',
+          homeAr: 'سبارتا براغ',
+          homeEn: 'Sparta Prague',
+          homeAbbr: 'SPA',
+          homeColor: 'from-rose-400/25 to-rose-900/20 text-rose-200 border-rose-400/35',
+          awayAr: 'ألكمار',
+          awayEn: 'AZ Alkmaar',
+          awayAbbr: 'AZ',
+          awayColor: 'from-red-500/25 to-amber-900/20 text-red-200 border-red-400/35',
+          score: '2 - 1',
+          time: '20:00',
+          status: 'live',
+          channel: 'beIN SPORTS Full HD 2'
+        },
+        {
+          leagueAr: 'الدوري الأوروبي',
+          leagueEn: 'UEFA Europa League',
+          homeAr: 'سندرلاند',
+          homeEn: 'Sunderland',
+          homeAbbr: 'SUN',
+          homeColor: 'from-amber-400/25 to-red-900/20 text-amber-200 border-amber-400/35',
+          awayAr: 'ياغيلونيا',
+          awayEn: 'Jagiellonia',
+          awayAbbr: 'JAG',
+          awayColor: 'from-yellow-400/25 to-orange-900/20 text-yellow-200 border-yellow-400/35',
+          score: '1 - 1',
+          time: '21:00',
+          status: 'soon',
+          channel: 'beIN SPORTS Full HD 3'
+        },
+        {
+          leagueAr: 'دوري المؤتمر الأوروبي',
+          leagueEn: 'UEFA Conference League',
+          homeAr: 'هايدوك سبليت',
+          homeEn: 'HNK Hajduk Split',
+          homeAbbr: 'HAJ',
+          homeColor: 'from-sky-400/25 to-blue-900/20 text-sky-200 border-sky-400/35',
+          awayAr: 'سانت ترويدن',
+          awayEn: 'Sint-Truiden',
+          awayAbbr: 'STV',
+          awayColor: 'from-amber-300/25 to-yellow-900/20 text-amber-100 border-amber-300/35',
+          score: '2 - 0',
+          time: '21:00',
+          status: 'finished',
+          channel: 'beIN SPORTS Full HD 4'
+        }
+      ];
+
+      const phoneCategories = [
+        { id: 'all', ar: 'جميع القنوات', en: 'All Channels', count: 896 },
+        { id: 'bein', ar: 'beIN Sport', en: 'beIN Sport', count: 95 },
+        { id: 'osn', ar: 'OSN', en: 'OSN', count: 43 },
+        { id: 'shahid', ar: 'Shahid', en: 'Shahid', count: 64 },
+      ];
+
+      const phoneChannels = {
+        bein: [
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 1', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 2', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 3', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 4', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 5', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 6', quality: 'FHD 1080p' },
+        ],
+        all: [
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 1', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS Full HD 2', quality: 'FHD 1080p' },
+          { badge: 'OSN', name: 'OSN Movies First HD', quality: 'FHD 1080p' },
+          { badge: 'SHD', name: 'Shahid VIP Drama', quality: 'FHD 1080p' },
+          { badge: 'SSC', name: 'SSC Sports 1 Extra', quality: 'FHD 1080p' },
+          { badge: 'beIN', name: 'beIN SPORTS 4K UHD', quality: '4K UHD' },
+        ],
+        osn: [
+          { badge: 'OSN', name: 'OSN Movies First', quality: 'FHD 1080p' },
+          { badge: 'OSN', name: 'OSN Movies Action', quality: 'FHD 1080p' },
+          { badge: 'OSN', name: 'OSN Showcase HD', quality: 'FHD 1080p' },
+          { badge: 'OSN', name: 'OSN Yahala Cinema', quality: 'FHD 1080p' },
+          { badge: 'OSN', name: 'OSN Comedy HD', quality: 'HD 720p' },
+          { badge: 'OSN', name: 'OSN Kids Zone', quality: 'HD 720p' },
+        ],
+        shahid: [
+          { badge: 'SHD', name: 'Shahid VIP Cinema 1', quality: 'FHD 1080p' },
+          { badge: 'SHD', name: 'Shahid VIP Drama', quality: 'FHD 1080p' },
+          { badge: 'MBC', name: 'MBC 1 Full HD', quality: 'FHD 1080p' },
+          { badge: 'MBC', name: 'MBC Action HD', quality: 'FHD 1080p' },
+          { badge: 'MBC', name: 'MBC 2 Movies HD', quality: 'FHD 1080p' },
+          { badge: 'SHD', name: 'Shahid Sports Live', quality: 'FHD 1080p' },
+        ]
+      };
+
+      const drawerCategoryOverview = [
+        { id: 'all', ar: 'جميع القنوات', en: 'All Channels', count: 896 },
+        { id: 'bein', ar: 'باقة beIN Sport', en: 'beIN Sport Package', count: 95 },
+        { id: 'osn', ar: 'باقة OSN الترفيهية', en: 'OSN Entertainment', count: 43 },
+        { id: 'shahid', ar: 'باقة Shahid VIP', en: 'Shahid VIP', count: 64 },
+        { id: 'bein', ar: 'القنوات الرياضية', en: 'Live Sports', count: 180 },
+        { id: 'osn', ar: 'الأفلام والمسلسلات', en: 'Movies & Series', count: 350 },
+      ];
+
+      /* -----------------------------------------------------------------------
+       * 3. STATE & DOM REFERENCES
+       * ----------------------------------------------------------------------- */
+      let currentLang = 'ar';
+      let currentPhoneView = 'home';
+      let currentPhoneCat = 'bein';
+      let downloadInterval = null;
+      let toastTimer = null;
+      let phoneToastTimer = null;
+
+      const htmlEl = document.documentElement;
+      const heroHeadlineEl = document.getElementById('heroHeadline');
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langToggleLabel = document.getElementById('langToggleLabel');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const phoneLangIndicator = document.getElementById('phoneLangIndicator');
+      const phoneRefreshBtn = document.getElementById('phoneRefreshBtn');
+      const phoneScreenContent = document.getElementById('phoneScreenContent');
+      const phoneToast = document.getElementById('phoneToast');
+      const phoneTiltBody = document.getElementById('phoneTiltBody');
+      const downloadModal = document.getElementById('downloadModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const downloadProgressBar = document.getElementById('downloadProgressBar');
+      const downloadPercentText = document.getElementById('downloadPercentText');
+      const downloadStatusText = document.getElementById('downloadStatusText');
+      const downloadSubHint = document.getElementById('downloadSubHint');
+      const directApkLink = document.getElementById('directApkLink');
+      const copyShaBtn = document.getElementById('copyShaBtn');
+      const shaHashValue = document.getElementById('shaHashValue');
+      const globalToast = document.getElementById('globalToast');
+
+      /* -----------------------------------------------------------------------
+       * 4. 3D CONCENTRIC DOTTED PARTICLE VORTEX CANVAS (HERO BACKGROUND)
+       *    Renders nested orbital rings of luminous lavender/white/purple dots
+       *    rotating in 3D perspective with smooth load expansion + mouse parallax.
+       * ----------------------------------------------------------------------- */
+      function initParticleVortex() {
+        const canvas = document.getElementById('vortexCanvas');
+        const heroSection = document.getElementById('heroSection');
+        if (!canvas || !heroSection) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        // Mouse parallax target & smoothed angles
+        let targetTiltX = 0.24;
+        let targetTiltY = -0.14;
+        let currentTiltX = 0.24;
+        let currentTiltY = -0.14;
+
+        // Smooth scale expansion on load (0.2 -> 1.0)
+        const startTime = performance.now();
+        const expandDuration = 1450;
+
+        // Build concentric 3D orbital rings + ambient stardust
+        const rings = [];
+        const ringCount = 13;
+        for (let r = 0; r < ringCount; r++) {
+          const progress = r / (ringCount - 1);
+          const baseRadius = 72 + progress * 290;
+          const dotCount = Math.floor(34 + progress * 86);
+          const tiltA = (r % 2 === 0 ? 1 : -1) * (0.22 + (r * 0.09) % 0.85);
+          const tiltB = (r * 0.37) % Math.PI;
+          const speed = (0.00018 + (1 - progress) * 0.00028) * (r % 2 === 0 ? 1 : -1);
+
+          const dots = [];
+          for (let d = 0; d < dotCount; d++) {
+            const angle = (d / dotCount) * Math.PI * 2;
+            const jitterR = (Math.random() - 0.5) * 7;
+            const jitterY = (Math.random() - 0.5) * 6;
+            const toneRand = Math.random();
+            // Royal Purple / Lavender / Crisp White starlight palette
+            let color = '167, 139, 250'; // Lavender #A78BFA
+            if (toneRand > 0.72) color = '245, 240, 255'; // Crisp starlight white
+            else if (toneRand < 0.32) color = '124, 58, 237'; // Deep royal purple #7C3AED
+
+            dots.push({
+              angle,
+              radius: baseRadius + jitterR,
+              yOffset: jitterY,
+              size: 0.85 + Math.random() * 1.15,
+              color,
+              twinklePhase: Math.random() * Math.PI * 2
+            });
+          }
+
+          rings.push({ dots, tiltA, tiltB, speed, rot: Math.random() * Math.PI * 2 });
+        }
+
+        // Subtle outer floating dust specks
+        const dust = [];
+        for (let i = 0; i < 65; i++) {
+          dust.push({
+            x: (Math.random() - 0.5) * 950,
+            y: (Math.random() - 0.5) * 650,
+            z: (Math.random() - 0.5) * 500,
+            size: 0.7 + Math.random() * 1.1,
+            alpha: 0.12 + Math.random() * 0.35
+          });
+        }
+
+        function resizeCanvas() {
+          const rect = heroSection.getBoundingClientRect();
+          width = Math.max(rect.width, 320);
+          height = Math.max(rect.height, 480);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Subtle cursor-driven parallax tilt
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          targetTiltY = -0.14 + nx * 0.24;
+          targetTiltX = 0.24 - ny * 0.2;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+          targetTiltX = 0.24;
+          targetTiltY = -0.14;
+        });
+
+        function easeOutExpo(t) {
+          return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+        }
+
+        function renderFrame(now) {
+          ctx.clearRect(0, 0, width, height);
+
+          // Expansion intro scale
+          const elapsed = now - startTime;
+          const introT = prefersReducedMotion ? 1 : easeOutExpo(Math.min(elapsed / expandDuration, 1));
+          const scaleFactor = (width < 640 ? 0.68 : width < 1024 ? 0.88 : 1.06) * (0.25 + 0.75 * introT);
+
+          // Smoothly interpolate global parallax angles
+          currentTiltX += (targetTiltX - currentTiltX) * 0.045;
+          currentTiltY += (targetTiltY - currentTiltY) * 0.045;
+
+          const cosGX = Math.cos(currentTiltX);
+          const sinGX = Math.sin(currentTiltX);
+          const cosGY = Math.cos(currentTiltY);
+          const sinGY = Math.sin(currentTiltY);
+
+          const centerX = width * 0.5;
+          const centerY = height * 0.48;
+          const fov = 720;
+
+          // Draw subtle outer dust
+          for (let i = 0; i < dust.length; i++) {
+            const p = dust[i];
+            const px = p.x * scaleFactor;
+            const py = p.y * scaleFactor;
+            const pz = p.z * scaleFactor;
+
+            const rx = px * cosGY - pz * sinGY;
+            const rz1 = px * sinGY + pz * cosGY;
+            const ry = py * cosGX - rz1 * sinGX;
+            const rz = py * sinGX + rz1 * cosGX;
+
+            const persp = fov / (fov + rz + 260);
+            if (persp <= 0) continue;
+
+            const sx = centerX + rx * persp;
+            const sy = centerY + ry * persp;
+            ctx.fillStyle = `rgba(167, 139, 250, ${(p.alpha * introT * 0.7).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, p.size * persp, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Draw concentric 3D orbital rings
+          for (let r = 0; r < rings.length; r++) {
+            const ring = rings[r];
+            if (!prefersReducedMotion) {
+              ring.rot += ring.speed * 16.6;
+            }
+
+            const cosA = Math.cos(ring.tiltA);
+            const sinA = Math.sin(ring.tiltA);
+            const cosB = Math.cos(ring.tiltB);
+            const sinB = Math.sin(ring.tiltB);
+
+            for (let d = 0; d < ring.dots.length; d++) {
+              const dot = ring.dots[d];
+              const theta = dot.angle + ring.rot;
+              const rad = dot.radius * scaleFactor;
+
+              // Position on flat orbital ring
+              let x = Math.cos(theta) * rad;
+              let y = dot.yOffset * scaleFactor;
+              let z = Math.sin(theta) * rad;
+
+              // Local ring 3D orientation tilt
+              const y1 = y * cosA - z * sinA;
+              const z1 = y * sinA + z * cosA;
+              const x2 = x * cosB - z1 * sinB;
+              const z2 = x * sinB + z1 * cosB;
+
+              // Global mouse parallax tilt
+              const gx = x2 * cosGY - z2 * sinGY;
+              const gz1 = x2 * sinGY + z2 * cosGY;
+              const gy = y1 * cosGX - gz1 * sinGX;
+              const gz = y1 * sinGX + gz1 * cosGX;
+
+              const persp = fov / (fov + gz + 320);
+              if (persp <= 0) continue;
+
+              const sx = centerX + gx * persp;
+              const sy = centerY + gy * persp;
+
+              // Depth-based luminance & delicate twinkle
+              const depthAlpha = Math.max(0.08, Math.min(0.92, (persp - 0.52) * 1.35));
+              const twinkle = prefersReducedMotion ? 1 : (0.82 + 0.18 * Math.sin(now * 0.002 + dot.twinklePhase));
+              const finalAlpha = depthAlpha * twinkle * introT;
+
+              ctx.fillStyle = `rgba(${dot.color}, ${finalAlpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, Math.max(0.55, dot.size * persp), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (!prefersReducedMotion) {
+            requestAnimationFrame(renderFrame);
+          }
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      /* -----------------------------------------------------------------------
+       * 5. WORD-BY-WORD BLUR-TO-SHARP HERO HEADLINE RENDERER
+       *    Safely preserves Arabic cursive word connections & replays on switch.
+       * ----------------------------------------------------------------------- */
+      function renderHeroHeadline(lang) {
+        const t = i18n[lang];
+        const line1Words = t.heroLine1.trim().split(/\s+/);
+        const line2Words = t.heroLine2.trim().split(/\s+/);
+
+        let wordIndex = 0;
+        const baseDelay = 160;
+        const stepDelay = 75;
+
+        const buildWordSpans = (words, extraClass) =>
+          words.map((word) => {
+            const delay = baseDelay + wordIndex * stepDelay;
+            wordIndex++;
+            return `<span class="hero-word ${extraClass}" style="--word-delay: ${delay}ms;">${word}</span>`;
+          }).join(' ');
+
+        const line1Html = `<span class="block">${buildWordSpans(line1Words, 'text-white')}</span>`;
+        const gradientDir = lang === 'ar' ? 'bg-gradient-to-l' : 'bg-gradient-to-r';
+        const line2Html = `<span class="block mt-1.5">${buildWordSpans(
+          line2Words,
+          `${gradientDir} from-[#EDE9FE] via-[#A78BFA] to-[#7C3AED] bg-clip-text text-transparent`
+        )}</span>`;
+
+        // Clear and re-insert to trigger crisp replay on language change
+        heroHeadlineEl.innerHTML = '';
+        void heroHeadlineEl.offsetWidth;
+        heroHeadlineEl.innerHTML = line1Html + line2Html;
+      }
+
+      /* -----------------------------------------------------------------------
+       * 6. INTERACTIVE PHONE MOCKUP (Home, Matches, Categories + Filter Pills)
+       * ----------------------------------------------------------------------- */
+      function showPhoneToast(msg) {
+        if (!phoneToast) return;
+        phoneToast.textContent = msg;
+        phoneToast.classList.remove('opacity-0');
+        phoneToast.classList.add('opacity-100');
+        clearTimeout(phoneToastTimer);
+        phoneToastTimer = setTimeout(() => {
+          phoneToast.classList.add('opacity-0');
+          phoneToast.classList.remove('opacity-100');
+        }, 2200);
+      }
+
+      function renderMatchCardHtml(match, compact) {
+        const t = i18n[currentLang];
+        const league = currentLang === 'ar' ? match.leagueAr : match.leagueEn;
+        const home = currentLang === 'ar' ? match.homeAr : match.homeEn;
+        const away = currentLang === 'ar' ? match.awayAr : match.awayEn;
+
+        let badgeHtml = '';
+        if (match.status === 'live') {
+          badgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/35 text-[9px] font-bold text-rose-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 live-dot"></span>
+              ${t.phoneLiveTag}
+            </span>`;
+        } else if (match.status === 'finished') {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-lavender/15 border border-lavender/25 text-[9px] font-semibold text-lilacMuted">${t.phoneFinishedTag}</span>`;
+        } else {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-royalAccent/20 border border-lavender/30 text-[9px] font-semibold text-lavender">${t.phoneSoonTag}</span>`;
+        }
+
+        return `
+          <div class="rounded-2xl bg-gradient-to-b from-[#1B0E31] to-[#130923] border border-lavender/20 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold text-lilacMuted truncate">${league}</span>
+              ${badgeHtml}
+            </div>
+
+            <div class="grid grid-cols-3 items-center text-center gap-1">
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br ${match.homeColor} border flex items-center justify-center text-[9px] font-extrabold tracking-tight">
+                  ${match.homeAbbr}
+                </div>
+                <span class="text-[10.5px] font-bold text-white leading-tight line-clamp-1">${home}</span>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <span dir="ltr" class="px-2.5 py-0.5 rounded-lg bg-obsidian/90 border border-lavender/25 text-xs font-extrabold text-white tracking-wider">${match.score}</span>
+                <span class="text-[9.5px] text-lilacMuted mt-1" dir="ltr">${match.time}</span>
+              </div>
+
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br ${match.awayColor} border flex items-center justify-center text-[9px] font-extrabold tracking-tight">
+                  ${match.awayAbbr}
+                </div>
+                <span class="text-[10.5px] font-bold text-white leading-tight line-clamp-1">${away}</span>
+              </div>
+            </div>
+
+            ${compact ? '' : `
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-lavender/12">
+                <div class="flex items-center gap-1.5 text-[10px] text-lilacMuted min-w-0">
+                  <svg class="w-3.5 h-3.5 text-lavender shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="15" rx="2" />
+                    <polyline points="17 2 12 7 7 2" />
+                  </svg>
+                  <span class="truncate">${match.channel}</span>
+                </div>
+                <button type="button" data-phone-watch
+                        class="shrink-0 inline-flex items-center gap-1 px-3 py-1 rounded-full btn-royal text-[10px] font-bold text-white cursor-pointer">
+                  <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                  <span>${t.phoneWatchLive}</span>
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderPhoneScreen() {
+        const t = i18n[currentLang];
+
+        // Update bottom navigation active state
+        document.querySelectorAll('.phone-nav-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-phone-view') === currentPhoneView;
+          const pill = btn.querySelector('.nav-pill');
+          const text = btn.querySelector('.nav-text');
+          if (isActive) {
+            pill.className = 'nav-pill px-4 py-1 rounded-full bg-gradient-to-r from-royalAccent to-royalBright text-white transition-all relative';
+            text.className = 'nav-text text-[10px] font-bold text-white';
+          } else {
+            pill.className = 'nav-pill px-4 py-1 rounded-full text-lilacMuted transition-all relative';
+            text.className = 'nav-text text-[10px] font-medium text-lilacMuted';
+          }
+        });
+
+        if (currentPhoneView === 'home') {
+          // Featured live match cards (Juventus vs Omonia + compact Sparta Prague vs AZ Alkmaar)
+          const featuredMatchesHtml =
+            renderMatchCardHtml(matchFixtures[0], false) +
+            renderMatchCardHtml(matchFixtures[1], true);
+
+          // Interactive category filter pills
+          const pillsHtml = phoneCategories.map((cat) => {
+            const selected = cat.id === currentPhoneCat;
+            const label = currentLang === 'ar' ? cat.ar : cat.en;
+            const style = selected
+              ? 'bg-gradient-to-r from-royalAccent to-royalBright text-white border-transparent shadow-sm'
+              : 'bg-glassCard text-lilacMuted border-lavender/20 hover:text-white';
+            const badgeStyle = selected ? 'bg-black/25 text-white' : 'bg-obsidian/80 text-lavender';
+            return `
+              <button type="button" data-phone-cat="${cat.id}"
+                      class="phone-cat-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[10.5px] font-semibold transition-all cursor-pointer ${style}">
+                <span>${label}</span>
+                <span class="px-1.5 py-[1px] rounded-full text-[9px] font-bold ${badgeStyle}">${cat.count}</span>
+              </button>
+            `;
+          }).join('');
+
+          // 3-column clickable channel grid cards (beIN SPORTS Full HD 1-6 etc.)
+          const chList = phoneChannels[currentPhoneCat] || phoneChannels.bein;
+          const channelsHtml = chList.map((ch) => `
+            <button type="button" data-phone-channel="${ch.name}"
+                    class="rounded-xl bg-glassCard/90 border border-lavender/15 hover:border-lavender/45 p-2 flex flex-col items-center text-center transition-all cursor-pointer group">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-royalAccent/40 to-obsidian border border-lavender/30 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+                <span class="text-[9.5px] font-extrabold text-white tracking-tight">${ch.badge}</span>
+              </div>
+              <span class="text-[9.5px] font-semibold text-white leading-tight line-clamp-2 min-h-[24px]">${ch.name}</span>
+              <span class="mt-1 text-[8.5px] font-medium text-lavender">${ch.quality}</span>
+            </button>
+          `).join('');
+
+          phoneScreenContent.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-4 rounded-full bg-royalAccent"></span>
+                <span class="text-xs font-bold text-white">${t.phoneMatchesHeader}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-glassCard border border-lavender/25 text-[10.5px] font-bold text-lavender">53</span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${featuredMatchesHtml}
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+              ${pillsHtml}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              ${channelsHtml}
+            </div>
+          `;
+        } else if (currentPhoneView === 'matches') {
+          const allMatchesHtml = matchFixtures.map((m) => renderMatchCardHtml(m, false)).join('');
+          phoneScreenContent.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <div>
+                <h4 class="text-xs font-bold text-white">${t.phoneMatchesHeader}</h4>
+                <p class="text-[10px] text-lilacMuted">${t.phoneMatchesPageSub}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-royalAccent/25 border border-lavender/30 text-[10.5px] font-bold text-lavender">53</span>
+            </div>
+            <div class="space-y-2.5">
+              ${allMatchesHtml}
+            </div>
+          `;
+        } else {
+          const catRowsHtml = drawerCategoryOverview.map((item) => {
+            const label = currentLang === 'ar' ? item.ar : item.en;
+            return `
+              <button type="button" data-jump-cat="${item.id}"
+                      class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-glassCard/95 border border-lavender/20 hover:border-lavender/50 transition-all cursor-pointer">
+                <span class="flex items-center gap-2.5 text-xs font-semibold text-white">
+                  <span class="w-7 h-7 rounded-xl bg-royalAccent/20 border border-lavender/25 flex items-center justify-center text-lavender">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="7" width="20" height="15" rx="2" />
+                      <polyline points="17 2 12 7 7 2" />
+                    </svg>
+                  </span>
+                  <span>${label}</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-royalAccent/25 text-[10.5px] font-bold text-lavender">${item.count}</span>
+              </button>
+            `;
+          }).join('');
+
+          phoneScreenContent.innerHTML = `
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-4 rounded-full bg-royalAccent"></span>
+                <span class="text-xs font-bold text-white">${t.phoneCategoriesTitle}</span>
+              </div>
+              <span class="text-[10px] text-lavender font-semibold">896+</span>
+            </div>
+            <div class="space-y-2">
+              ${catRowsHtml}
+            </div>
+          `;
+        }
+
+        // Bind interactive events inside newly rendered phone view
+        phoneScreenContent.querySelectorAll('.phone-cat-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            currentPhoneCat = pill.getAttribute('data-phone-cat');
+            renderPhoneScreen();
+          });
+        });
+
+        phoneScreenContent.querySelectorAll('[data-jump-cat]').forEach((row) => {
+          row.addEventListener('click', () => {
+            currentPhoneCat = row.getAttribute('data-jump-cat');
+            currentPhoneView = 'home';
+            renderPhoneScreen();
+          });
+        });
+
+        phoneScreenContent.querySelectorAll('[data-phone-watch]').forEach((btn) => {
+          btn.addEventListener('click', openDownloadModal);
+        });
+
+        phoneScreenContent.querySelectorAll('[data-phone-channel]').forEach((card) => {
+          card.addEventListener('click', () => {
+            showPhoneToast(i18n[currentLang].phoneToastOpenApp);
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+       * 7. APPLY LANGUAGE & DIRECTION (Arabic RTL / English LTR)
+       * ----------------------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const t = i18n[lang];
+
+        htmlEl.setAttribute('lang', lang);
+        htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        document.title = t.pageTitle;
+
+        langToggleLabel.textContent = t.langSwitchLabel;
+        if (phoneLangIndicator) {
+          phoneLangIndicator.textContent = t.phoneLangText;
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) {
+            el.textContent = t[key];
+          }
+        });
+
+        // Replay word-by-word blur-to-sharp headline animation cleanly
+        renderHeroHeadline(lang);
+        // Re-render live phone screen in selected language
+        renderPhoneScreen();
+      }
+
+      /* -----------------------------------------------------------------------
+       * 8. SUBTLE 3D TILT FOR PHONE MOCKUP ON CURSOR HOVER
+       * ----------------------------------------------------------------------- */
+      function initPhoneTilt() {
+        if (!phoneTiltBody || prefersReducedMotion) return;
+
+        phoneTiltBody.addEventListener('mousemove', (e) => {
+          const rect = phoneTiltBody.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = x * 11;
+          const rotX = -y * 10;
+          phoneTiltBody.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        });
+
+        phoneTiltBody.addEventListener('mouseleave', () => {
+          phoneTiltBody.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+       * 9. SPOTLIGHT MOUSE-TRACKING GLOW ON CARDS
+       * ----------------------------------------------------------------------- */
+      function initSpotlightCards() {
+        if (prefersReducedMotion) return;
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+       * 10. SCROLL-TRIGGERED REVEALS (IntersectionObserver)
+       * ----------------------------------------------------------------------- */
+      function initScrollReveals() {
+        const elements = document.querySelectorAll('.reveal-on-scroll');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          elements.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -36px 0px' }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      }
+
+      /* -----------------------------------------------------------------------
+       * 11. SMART DOWNLOAD MODAL (3-Second Progress + Fallback + SHA-256 Copy)
+       * ----------------------------------------------------------------------- */
+      function showGlobalToast(message) {
+        if (!globalToast) return;
+        globalToast.textContent = message;
+        globalToast.classList.remove('opacity-0', 'translate-y-3');
+        globalToast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          globalToast.classList.add('opacity-0', 'translate-y-3');
+          globalToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+      }
+
+      function openDownloadModal() {
+        const t = i18n[currentLang];
+        downloadModal.classList.remove('hidden');
+        downloadModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        clearInterval(downloadInterval);
+        let progress = 0;
+        downloadProgressBar.style.width = '0%';
+        downloadPercentText.textContent = '0%';
+        downloadStatusText.textContent = t.modalPreparing;
+        downloadSubHint.textContent = t.modalCountdownHint;
+
+        const stepMs = 50;
+        const durationMs = 3000;
+        const stepValue = 100 / (durationMs / stepMs);
+
+        downloadInterval = setInterval(() => {
+          progress = Math.min(100, progress + stepValue);
+          const pct = Math.round(progress);
+          downloadProgressBar.style.width = `${pct}%`;
+          downloadPercentText.textContent = `${pct}%`;
+
+          if (progress >= 100) {
+            clearInterval(downloadInterval);
+            const activeT = i18n[currentLang];
+            downloadStatusText.textContent = activeT.modalReady;
+            downloadSubHint.textContent = activeT.modalReadyHint;
+            showGlobalToast(activeT.toastDownloadStarted);
+          }
+        }, stepMs);
+      }
+
+      function closeDownloadModal() {
+        clearInterval(downloadInterval);
+        downloadModal.classList.add('hidden');
+        downloadModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function copyShaChecksum() {
+        const hashText = shaHashValue ? shaHashValue.textContent.trim() : '';
+        if (!hashText) return;
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = hashText;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          const t = i18n[currentLang];
+          copyShaBtn.textContent = t.modalCopied;
+          showGlobalToast(t.toastShaCopied);
+          setTimeout(() => {
+            copyShaBtn.textContent = i18n[currentLang].modalCopyBtn;
+          }, 1800);
+        } catch (err) {
+          showGlobalToast(i18n[currentLang].modalCopyBtn);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+       * 12. BOOTSTRAP ALL INTERACTIONS
+       * ----------------------------------------------------------------------- */
+      function init() {
+        // Language switcher (Navbar + Phone Indicator)
+        const toggleLang = () => applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        langToggleBtn.addEventListener('click', toggleLang);
+        if (phoneLangIndicator) phoneLangIndicator.addEventListener('click', toggleLang);
+
+        // Mobile navigation drawer
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Phone bottom navigation bar
+        document.querySelectorAll('.phone-nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentPhoneView = btn.getAttribute('data-phone-view');
+            renderPhoneScreen();
+          });
+        });
+
+        // Phone refresh animation button
+        if (phoneRefreshBtn) {
+          phoneRefreshBtn.addEventListener('click', () => {
+            const icon = phoneRefreshBtn.querySelector('svg');
+            if (icon && !prefersReducedMotion) {
+              icon.style.transition = 'transform 0.55s ease';
+              icon.style.transform = 'rotate(360deg)';
+              setTimeout(() => {
+                icon.style.transition = 'none';
+                icon.style.transform = 'rotate(0deg)';
+              }, 580);
+            }
+            showPhoneToast(i18n[currentLang].phoneToastSync);
+          });
+        }
+
+        // Download Modal triggers
+        document.querySelectorAll('[data-open-download]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            openDownloadModal();
+          });
+        });
+
+        closeModalBtn.addEventListener('click', closeDownloadModal);
+        downloadModal.addEventListener('click', (e) => {
+          if (e.target === downloadModal) closeDownloadModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !downloadModal.classList.contains('hidden')) {
+            closeDownloadModal();
+          }
+        });
+
+        directApkLink.addEventListener('click', () => {
+          showGlobalToast(i18n[currentLang].toastDownloadStarted);
+        });
+        copyShaBtn.addEventListener('click', copyShaChecksum);
+
+        // FAQ Accordion smooth toggles
+        document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const currentItem = trigger.closest('.faq-item');
+            const alreadyOpen = currentItem.classList.contains('is-open');
+            document.querySelectorAll('.faq-item').forEach((item) => item.classList.remove('is-open'));
+            if (!alreadyOpen) currentItem.classList.add('is-open');
+          });
+        });
+
+        // Initialize visual systems
+        initParticleVortex();
+        initPhoneTilt();
+        initSpotlightCards();
+        initScrollReveals();
+
+        // Initial render in Arabic RTL
+        applyLanguage('ar');
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
