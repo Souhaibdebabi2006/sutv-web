@@ -1,0 +1,11 @@
+{
+  "latest_version_code": 1,
+  "latest_version_name": "1.0",
+  "force_update": true,
+  "update_url": "https://sutv-web.vercel.app",
+  "telegram_url": "https://t.me/sutv_sutv",
+  "title_ar": "تحديث إجباري متوفر",
+  "title_en": "Mandatory Update Available",
+  "message_ar": "يتوفر إصدار جديد من تطبيق SUTV. لا يمكنك المشاهدة الآن؛ يرجى تحميل التحديث الأخير من الموقع الرسمي أو عبر قناتنا على تيليجرام لمواصلة المتابعة.",
+  "message_en": "A new version of SUTV is available. Please download the latest update from our official website or Telegram channel to continue watching."
+}
